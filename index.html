@@ -413,9 +413,36 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: center;
+      grid-template-columns: 220px 1fr 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .about-photo-wrap { position: relative; }
+
+    .about-photo {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+      border: 2px solid var(--border);
+    }
+
+    .about-photo-badge {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--crimson);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(128,0,32,0.35);
     }
 
     .about-text p {
@@ -629,10 +656,27 @@
     /* ─── Projects ─── */
     #projects { padding: 6.5rem 0; background: var(--dark); }
 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.5rem;
+    .projects-scroll {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 1.5rem;
+      cursor: grab;
+      scrollbar-width: thin;
+      scrollbar-color: var(--crimson) rgba(255,255,255,0.06);
+    }
+
+    .projects-scroll:active { cursor: grabbing; }
+
+    .projects-scroll::-webkit-scrollbar { height: 4px; }
+    .projects-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+    .projects-scroll::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 2px; }
+
+    .projects-scroll .proj-card {
+      flex: 0 0 340px;
+      scroll-snap-align: start;
     }
 
     .proj-card {
@@ -716,6 +760,69 @@
       background: rgba(255,255,255,0.045);
       padding: 0.18rem 0.55rem;
       border-radius: 3px;
+    }
+
+    .proj-links {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 4px;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+      letter-spacing: 0.02em;
+    }
+
+    .proj-link.live {
+      background: var(--crimson);
+      color: var(--white);
+      border: 1px solid var(--crimson);
+    }
+
+    .proj-link.live:hover {
+      background: var(--crimson-hover);
+      border-color: var(--crimson-hover);
+    }
+
+    .proj-link.repo {
+      background: transparent;
+      color: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .proj-link.repo:hover {
+      border-color: rgba(255,255,255,0.4);
+      color: var(--white);
+    }
+
+    .proj-more {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .proj-more a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+      padding-bottom: 2px;
+      transition: color 0.25s, border-color 0.25s;
+    }
+
+    .proj-more a:hover {
+      color: var(--crimson);
+      border-color: var(--crimson);
     }
 
     /* ─── Education & Certs ─── */
@@ -937,12 +1044,21 @@
     footer span { color: var(--crimson); }
 
     /* ─── Responsive ─── */
-    @media (max-width: 860px) {
-      .about-grid,
-      .ec-grid { grid-template-columns: 1fr; gap: 2.75rem; }
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 180px 1fr 1fr; gap: 2.5rem; }
+    }
 
-      .projects-grid { grid-template-columns: 1fr; }
-      .skills-grid   { grid-template-columns: 1fr; }
+    @media (max-width: 860px) {
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .about-photo-wrap { grid-column: 1 / -1; max-width: 180px; }
+      .ec-grid { grid-template-columns: 1fr; gap: 2.75rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photo-wrap { max-width: 160px; }
+      .projects-scroll .proj-card { flex: 0 0 290px; }
     }
 
     @media (max-width: 768px) {
@@ -1052,6 +1168,11 @@
   <section id="about">
     <div class="container">
       <div class="about-grid">
+
+        <div class="about-photo-wrap reveal">
+          <img src="alaaddin-koyuncu.png" alt="Alaaddin Koyuncu" class="about-photo">
+          <span class="about-photo-badge">Available for Hire</span>
+        </div>
 
         <div class="about-text reveal">
           <div class="section-label">About Me</div>
@@ -1271,9 +1392,9 @@
       <div class="section-label">Selected Work</div>
       <h2 class="section-title on-dark">Projects</h2>
       <div class="rule"></div>
-      <p class="lead on-dark">Research-backed and competition-tested work spanning blockchain, AI, and community platforms.</p>
+      <p class="lead on-dark">Research-backed and competition-tested — from AI systems and blockchain platforms to live commercial products.</p>
 
-      <div class="projects-grid">
+      <div class="projects-scroll">
 
         <div class="proj-card reveal">
           <div class="proj-awards">
@@ -1281,7 +1402,7 @@
             <span class="award"><i class="fa-solid fa-star"></i>Semi-finalist</span>
           </div>
           <h3 class="proj-name">FreelanceChain — Blockchain Freelance Platform</h3>
-          <p class="proj-desc">Decentralized freelance marketplace built on blockchain for transparent, trustless contracts between clients and developers. Smart-contract-based escrow and dispute resolution. Currently competing in Teknofest 2026's Blockchain category.</p>
+          <p class="proj-desc">Decentralized freelance marketplace built on blockchain for transparent, trustless contracts. Smart-contract-based escrow and dispute resolution. Currently competing in Teknofest 2026's Blockchain category.</p>
           <div class="proj-stack">
             <span class="stag">Solidity</span>
             <span class="stag">Web3.js</span>
@@ -1303,6 +1424,52 @@
             <span class="stag">YOLOv8</span>
             <span class="stag">OpenCV</span>
           </div>
+          <div class="proj-links">
+            <a href="https://github.com/aalaaddinkoyuncu/audit-main" target="_blank" rel="noopener" class="proj-link repo"><i class="fa-brands fa-github"></i> GitHub</a>
+          </div>
+        </div>
+
+        <div class="proj-card reveal">
+          <h3 class="proj-name">AasanAI — AI-Powered Yoga Trainer</h3>
+          <p class="proj-desc">Personal AI yoga trainer that uses computer vision to analyze body posture in real time and provide live feedback on yoga poses. Deployed on Vercel.</p>
+          <div class="proj-stack">
+            <span class="stag">Python</span>
+            <span class="stag">Computer Vision</span>
+            <span class="stag">React</span>
+            <span class="stag">Vercel</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://aasan-ai.vercel.app" target="_blank" rel="noopener" class="proj-link live"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+            <a href="https://github.com/aalaaddinkoyuncu/AasanAI" target="_blank" rel="noopener" class="proj-link repo"><i class="fa-brands fa-github"></i> GitHub</a>
+          </div>
+        </div>
+
+        <div class="proj-card reveal">
+          <h3 class="proj-name">Askıda Kampüs — University Community Platform</h3>
+          <p class="proj-desc">Community management platform for universities designed to optimize shared resources and strengthen campus belonging through technology. Built for 5waysoft.</p>
+          <div class="proj-stack">
+            <span class="stag">PHP</span>
+            <span class="stag">Laravel</span>
+            <span class="stag">MySQL</span>
+            <span class="stag">JavaScript</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://askidakampus.com" target="_blank" rel="noopener" class="proj-link live"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site</a>
+          </div>
+        </div>
+
+        <div class="proj-card reveal">
+          <h3 class="proj-name">TalkTo — Online Communication Platform</h3>
+          <p class="proj-desc">Modern web-based communication platform offering real-time messaging and professional collaboration tools. Delivered as a full-stack product for 5waysoft.</p>
+          <div class="proj-stack">
+            <span class="stag">PHP</span>
+            <span class="stag">JavaScript</span>
+            <span class="stag">MySQL</span>
+            <span class="stag">REST API</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://talktonline.com" target="_blank" rel="noopener" class="proj-link live"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site</a>
+          </div>
         </div>
 
         <div class="proj-card reveal">
@@ -1313,19 +1480,35 @@
             <span class="stag">JavaScript</span>
             <span class="stag">MySQL</span>
           </div>
+          <div class="proj-links">
+            <a href="https://volleybul.com" target="_blank" rel="noopener" class="proj-link live"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site</a>
+            <a href="https://github.com/aalaaddinkoyuncu/Volleybul" target="_blank" rel="noopener" class="proj-link repo"><i class="fa-brands fa-github"></i> GitHub</a>
+          </div>
         </div>
 
         <div class="proj-card reveal">
-          <h3 class="proj-name">AYBU Software Engineering Club Website</h3>
-          <p class="proj-desc">Official club website with member registration, a content management system, and secure database integration. Built as a founding member of the AYBU Software Engineering Club.</p>
+          <h3 class="proj-name">AYBU ASEC — Cybersecurity Club Website</h3>
+          <p class="proj-desc">Official website for AYBU's cybersecurity club. Features event listings, member management, and an announcements system with a secure admin panel.</p>
           <div class="proj-stack">
             <span class="stag">PHP</span>
             <span class="stag">JavaScript</span>
             <span class="stag">Tailwind CSS</span>
+            <span class="stag">MySQL</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://aybuasec.org" target="_blank" rel="noopener" class="proj-link live"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site</a>
+            <a href="https://github.com/aalaaddinkoyuncu/aybuasec" target="_blank" rel="noopener" class="proj-link repo"><i class="fa-brands fa-github"></i> GitHub</a>
           </div>
         </div>
 
+      </div><!-- end projects-scroll -->
+
+      <div class="proj-more">
+        <a href="https://5waysoft.com/portfolio" target="_blank" rel="noopener">
+          View all client work at 5waysoft.com <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </div>
+
     </div>
   </section>
 
@@ -1419,9 +1602,6 @@
       <div class="clinks">
         <a href="mailto:alaaddinkoyuncu1@outlook.com" class="clink">
           <i class="fa-solid fa-envelope"></i> alaaddinkoyuncu1@outlook.com
-        </a>
-        <a href="tel:+905380827667" class="clink">
-          <i class="fa-solid fa-phone"></i> +90 538 082 76 67
         </a>
         <a href="https://www.linkedin.com/in/alaaddin-koyuncu/" target="_blank" rel="noopener" class="clink">
           <i class="fa-brands fa-linkedin"></i> LinkedIn
